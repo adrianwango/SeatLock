@@ -13,3 +13,4 @@ contracts/imported
 lib
 *.log
 .DS_Store
+SeatLock/
