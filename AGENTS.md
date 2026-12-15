@@ -28,7 +28,7 @@ Refundable attendance and booking stake in USDC on Arc. Organizers create an eve
 
 ## Decisions
 
-- Deployment is NOT done in this repo's history: the owner chose to write code and push only. Set `VITE_FACTORY_ADDRESS` after deploying. No deployed addresses to record yet.
+- Deployed on Arc Testnet: `EventFactory` at `0x4e4d3465e83c812684e4a31726faa4d475c3e41d` (tx `0x670a439e25049eda1f2cd32114416dd853c3b6023c3b0606d0ed256b5f64b017`). Owner is the shared platform deployer wallet (not controllable by the project owner), treasury is zero so the protocol fee is off. `VITE_FACTORY_ADDRESS` in `.env` points to it. For a factory you control, redeploy with `contracts/script/DeploySeatLock.s.sol`.
 - Check-in: attendee signs one Session message with their wallet, a session key signs the rotating presence QR; the reception device verifies it and signs an EIP-712 `CheckIn(attendee, checkedInAt)` receipt with the vault's check-in signer. The receipt works on-chain as an anti-omission claim for 48 hours after finalize.
 - Settlement opens 72 hours after finalize (48h receipt window + 24h overlap reconciliation).
 - Zero-attendance finalize is rejected on purpose: such an event is void and everyone uses `emergencyWithdraw` after 48h.

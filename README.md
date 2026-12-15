@@ -38,6 +38,8 @@ bun run dev
 
 `RPC_PROXY_BASE_URL`, `RPC_PROXY_TOKEN` và `RPC_PROXY_CHAINS` do Arc Studio cấp (tùy chọn khi chạy ngoài Arc Studio), ứng dụng web này không dùng chúng.
 
+Bản thử nghiệm trên Arc Testnet: `EventFactory` tại `0x4e4d3465e83c812684e4a31726faa4d475c3e41d`. Ví owner của bản này do nền tảng quản lý và phí giao thức đang tắt. Muốn tự làm chủ, hãy triển khai bản của bạn như dưới đây.
+
 ### Triển khai hợp đồng
 
 Đặt `USDC_ADDRESS`, `OWNER`, `TREASURY` (có thể để trống để tắt phí giao thức) và `FEE_BPS`, rồi chạy script trong `contracts/script/DeploySeatLock.s.sol` bằng `forge script` với keystore mã hóa của bạn. Địa chỉ USDC trên Arc lấy từ tài liệu Arc. Sau đó điền địa chỉ factory vào `VITE_FACTORY_ADDRESS`.
